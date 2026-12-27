@@ -1,0 +1,180 @@
+.amplop{position:fixed;inset:0;z-index:20;width:100%;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;background:radial-gradient(circle,#3a1c23,#0d090a);color:#d4b886;font:2.4rem 'Parisienne',cursive;transition:opacity .8s,visibility .8s}
+.amplop span{font-size:5rem;animation:terbangMelayang 2.5s ease-in-out infinite}
+.amplop small{font:italic .85rem 'Lora',serif;color:#cbbda8}
+.amplop.buka{opacity:0;visibility:hidden}
+.kilau{position:absolute;border-radius:50%;background:#ffe9b0;box-shadow:0 0 8px 2px #d4b886;animation:kelip var(--durasi) var(--tunda) ease-in-out infinite}
+.ornamen-bintang{width:100%;display:block}
+.bintang-footer{top:0;right:-40px;width:260px}
+.stiker{z-index:3;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 5px 8px rgba(0,0,0,.45))}
+.spidey-kamera{width:92px;top:-66px;right:-16px;transform:rotate(10deg)}
+.spidey-stiker{width:68px;top:-38px;left:-20px;transform:rotate(-12deg)}
+.keju{width:48px;bottom:-18px;right:-12px}
+.lily-foto{width:100px;top:-35px;left:-32px;transform:rotate(-20deg)}
+.kucing-imut{width:92px;top:-42px;right:-20px;transform:rotate(12deg)}
+.matahari{width:74px;top:1.2rem;right:1.2rem;animation:putar 18s linear infinite;z-index:1}
+.lily-sampul{width:190px;bottom:-35px;left:-55px;z-index:3;transform:rotate(25deg)}
+.lily-footer{width:130px;top:-25px;left:-45px;transform:rotate(30deg);opacity:.9}
+.cerita{color:#5a4a4d;font-size:.85rem;margin-top:.3rem;padding:0 1.2rem}
+figure,.surat h2,.isi-surat{transition:opacity .9s,translate .9s}
+.sembunyi{opacity:0;translate:0 35px}
+.kelopak{position:fixed;top:-20px;width:12px;height:16px;border-radius:80% 0 80% 0;background:#e9a0ad;opacity:.7;pointer-events:none;z-index:10;animation:jatuh linear infinite}
+@keyframes jatuh{to{transform:translate(60px,110vh) rotate(420deg)}}
+@keyframes kelip{0%,100%{opacity:.15;scale:.6}50%{opacity:1;scale:1.2}}
+@keyframes putar{to{transform:rotate(360deg)}}
+@keyframes terbangMelayang{50%{translate:0 -12px}}
+@keyframes berenangSantai{50%{translate:10px -6px;rotate:4deg}}
+
+/* --- FITUR LIGHTBOX (FOTO FULL SCREEN SAAT DI-TAP) --- */
+.kenangan .foto {
+  cursor: zoom-in;
+}
+
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(10, 6, 8, 0.92);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.lightbox-overlay.aktif {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-gambar {
+  max-width: 100%;
+  max-height: 76svh;
+  border-radius: 4px;
+  border: 2px solid rgba(212, 184, 134, 0.45);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
+  transform: scale(0.92);
+  transition: transform 0.3s ease;
+  object-fit: contain;
+}
+
+.lightbox-overlay.aktif .lightbox-gambar {
+  transform: scale(1);
+}
+
+.lightbox-caption {
+  margin-top: 1rem;
+  color: #f3ede2;
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  text-align: center;
+  max-width: 90%;
+}
+
+.lightbox-tutup {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 184, 134, 0.5);
+  background: rgba(26, 14, 18, 0.85);
+  color: #d4b886;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* --- FITUR EASTER EGG STIKER INTERAKTIF --- */
+img[src*="spidey-stiker"],
+img[src*="spidey-kamera"],
+img[src*="kucing-imut"],
+img[src*="kucing-hiu"],
+img[src*="Harry-Pawtter"],
+img[src*="keju"],
+img[src*="matahari"] {
+  pointer-events: auto !important; /* Aktifkan klik/tap khusus untuk stiker */
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Efek membal saat stiker di-tap */
+.stiker-membal {
+  animation: efekMembal 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes efekMembal {
+  0% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.22) rotate(-8deg); }
+  70% { transform: scale(0.95) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Balon pesan rahasia */
+.balon-rahasia {
+  position: fixed;
+  z-index: 10000;
+  max-width: 220px;
+  padding: 0.65rem 0.95rem;
+  border-radius: 14px;
+  background: rgba(34, 16, 21, 0.95);
+  border: 1px solid rgba(212, 184, 134, 0.65);
+  color: #f3ede2;
+  font-family: 'Lora', serif;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 8px) scale(0.9);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.balon-rahasia.muncul {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* --- TOMBOL MUSIK MELAYANG --- */
+.tombol-musik {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 50px;
+  border: 1px solid rgba(212, 184, 134, 0.55);
+  background: rgba(26, 14, 18, 0.88);
+  backdrop-filter: blur(6px);
+  color: #d4b886;
+  font-family: 'Lora', serif;
+  font-size: 0.82rem;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.tombol-musik:active {
+  transform: scale(0.94);
+}
+
+.tombol-musik.berputar .ikon-musik {
+  display: inline-block;
+  animation: putarNada 3s linear infinite;
+}
+
+@keyframes putarNada {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
